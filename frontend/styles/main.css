@@ -1,4 +1,6 @@
 :root {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: "Fraunces", Georgia, serif;
   --bg-mint: #e3f8eb;
   --bg-mint-mid: #effae9;
   --bg-cream: #fef7d4;
@@ -55,6 +57,10 @@ button {
   cursor: pointer;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 button:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--green-primary);
@@ -104,7 +110,7 @@ a:focus-visible {
 
 .agro-reveal-layer {
   z-index: 12;
-  background-image: url("/images/bg-image-2.jpg");
+  background-image: url("/assets/images/bg-image-2.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1778,10 +1784,16 @@ a:focus-visible {
 }
 
 .foot-upper {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 64px);
-  padding-bottom: clamp(56px, 8vw, 110px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(48px, 10vw, 128px);
+  padding-bottom: clamp(56px, 8vw, 100px);
+  text-align: center;
+}
+
+.foot-col {
+  min-width: 132px;
 }
 
 .foot-kicker {
@@ -1944,8 +1956,7 @@ a:focus-visible {
   }
 
   .foot-upper {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 44px;
   }
 
   .foot-bottom {
@@ -2767,6 +2778,31 @@ a:focus-visible {
   color: #ffffff;
   font-size: 0.78rem;
   font-weight: 800;
+}
+
+.chat-avatar-guest {
+  background: rgba(28, 123, 64, 0.1);
+  color: var(--green-primary);
+}
+
+.chat-profile-signin {
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.chat-profile-signin:hover {
+  background: #ffffff;
+  border-color: rgba(28, 123, 64, 0.28);
+}
+
+.chat-error-banner {
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(190, 56, 40, 0.24);
+  background: rgba(190, 56, 40, 0.08);
+  color: #9e2d20;
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
 .chat-profile-meta {
