@@ -378,6 +378,16 @@ export default function AgroAssistShell({ mapSlot }) {
             <div className="agro-drawer-auth">
               <span className="agro-drawer-auth-label">Account</span>
               <Link
+                href="/chat"
+                className="agro-btn-primary agro-drawer-auth-btn"
+                onClick={() => setMobileOpen(false)}
+              >
+                <span>AI Assistant</span>
+                <span className="agro-btn-arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+              <Link
                 href="/login"
                 className="agro-btn-secondary agro-drawer-auth-btn"
                 onClick={() => setMobileOpen(false)}
@@ -389,7 +399,7 @@ export default function AgroAssistShell({ mapSlot }) {
               </Link>
               <Link
                 href="/signup"
-                className="agro-btn-primary agro-drawer-auth-btn"
+                className="agro-btn-secondary agro-drawer-auth-btn"
                 onClick={() => setMobileOpen(false)}
               >
                 <span>Sign up</span>
