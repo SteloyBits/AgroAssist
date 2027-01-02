@@ -110,7 +110,7 @@ a:focus-visible {
 
 .agro-reveal-layer {
   z-index: 12;
-  background-image: url("/assets/images/bg-image-2.jpg");
+  background-image: url("../assets/images/bg-image-2.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

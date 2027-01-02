@@ -8,6 +8,8 @@
 import { INDIA_PATHS, INDIA_VIEW_BOX } from "./india-map.js";
 import { API_BASE_URL, sendChatQuery } from "./api.js";
 
+const imgUrl = (filename) => new URL(`../assets/images/${filename}`, import.meta.url).href;
+
 const BOTANICAL_LOGO_SVG = (size = 34) => `
   <svg width="${size}" height="${size}" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <g stroke="#2f2a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -124,7 +126,7 @@ function initIndiaMap() {
         </defs>
         <g mask="url(#agro-india-silhouette)">
           <image
-            href="/assets/images/bg-image-1.jpg"
+            href="${imgUrl("bg-image-1.jpg")}"
             x="0"
             y="0"
             width="612"
@@ -444,7 +446,7 @@ function initThresholdSection() {
 const ARCHIVE_DETAILS = {
   "leaf-diagnosis": {
     category: "SPECIMEN · DIAGNOSIS",
-    image: "/assets/images/disc-leaf.jpg",
+    image: imgUrl("disc-leaf.jpg"),
     alt: "Macro study of dewy tomato leaves beginning to show golden-yellow chlorosis",
     title: "Case Study: Yellowing Tomato Leaves",
     lead: "Imagine a farmer in Ogun State walking a tomato plot at dawn and finding lower leaves shifting from deep green to pale gold. When visiting an expert is not immediately possible, AgroAssist serves as the calm first point of guidance.",
@@ -458,7 +460,7 @@ const ARCHIVE_DETAILS = {
   },
   "advisory-engine": {
     category: "SYSTEM · RAG CORE",
-    image: "/assets/images/disc-advisory.jpg",
+    image: imgUrl("disc-advisory.jpg"),
     alt: "Dark botanical conservatory table with pressed specimens and brass magnifying glass",
     title: "Intelligence Grounded in Verified Research",
     lead: "Rather than guessing, AgroAssist anchors every advisory reply in curated agricultural research and extension manuals.",
@@ -471,7 +473,7 @@ const ARCHIVE_DETAILS = {
   },
   "planting-almanac": {
     category: "CYCLE · SEASONALITY",
-    image: "/assets/images/disc-almanac.jpg",
+    image: imgUrl("disc-almanac.jpg"),
     alt: "Heirloom tomatoes, dark fertile soil, and fresh sprouts under a single warm beam of light",
     title: "Rhythms of the Nigerian Growing Year",
     lead: "Know when to sow, transplant, irrigate, and protect each bed—reducing avoidable crop loss through timely field practice.",
@@ -484,7 +486,7 @@ const ARCHIVE_DETAILS = {
   },
   "chroma-archive": {
     category: "MEMORY · VECTOR INDEX",
-    image: "/assets/images/disc-archive.jpg",
+    image: imgUrl("disc-archive.jpg"),
     alt: "Rows of dark glass specimen jars holding seeds and botanical samples in warm museum light",
     title: "Structured Agricultural Knowledge Base",
     lead: "Every trusted research guide passes through a careful ingestion pipeline before it ever informs a farmer's answer.",
@@ -497,7 +499,7 @@ const ARCHIVE_DETAILS = {
   },
   "extension-network": {
     category: "FIELD · STEWARDSHIP",
-    image: "/assets/images/disc-ogun.jpg",
+    image: imgUrl("disc-ogun.jpg"),
     alt: "Misty emerald farmland rows stretching toward warm dusk light in Ogun State",
     title: "Accessible Guidance Across Every Role",
     lead: "When traveling to an agricultural office is impractical, AgroAssist bridges the gap between field reality and academic research.",

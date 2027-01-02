@@ -14,19 +14,19 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles/main.css" />
+    <link rel="stylesheet" href="../styles/main.css" />
   </head>
   <body>
     <div class="auth-page">
       <aside class="auth-visual-panel" aria-label="AgroAssist showcase">
         <img
-          src="/assets/images/disc-advisory.jpg"
+          src="../assets/images/disc-advisory.jpg"
           alt="Twilight botanical research conservatory with specimens and brass magnifying glass"
           class="auth-visual-img"
         />
         <div class="auth-visual-overlay" aria-hidden="true"></div>
         <div class="auth-visual-content">
-          <a href="/" class="auth-brand-mark" aria-label="Back to AgroAssist home">
+          <a href="../" class="auth-brand-mark" aria-label="Back to AgroAssist home">
             <span class="auth-logo-chip" data-agro-logo data-size="26"></span>
             <span class="auth-brand-text"><span class="auth-brand-agro">Agro</span>Assist</span>
           </a>
@@ -51,7 +51,7 @@
 
       <main class="auth-form-panel">
         <header class="auth-form-topbar">
-          <a href="/" class="auth-back-link">
+          <a href="../" class="auth-back-link">
             <span aria-hidden="true">←</span>
             <span>Back to home</span>
           </a>
@@ -59,7 +59,7 @@
             <span data-agro-logo data-size="28"></span>
             <span>AgroAssist</span>
           </div>
-          <a href="/signup/" class="auth-switch-top">Sign up</a>
+          <a href="../signup/" class="auth-switch-top">Sign up</a>
         </header>
 
         <div class="auth-card-wrap">
@@ -116,7 +116,7 @@
               <div class="auth-notice" id="login-forgot-note" role="status" hidden>
                 Password reset emails are handled once the FastAPI authentication backend is
                 connected. You can create a fresh account via
-                <a href="/signup/" class="auth-switch-link">Sign up</a>.
+                <a href="../signup/" class="auth-switch-link">Sign up</a>.
               </div>
 
               <div class="auth-error" id="login-error" role="alert" hidden></div>
@@ -134,14 +134,14 @@
                 Your AgroAssist front-end session is ready. Connect the FastAPI auth endpoint
                 to persist tokens and saved diagnoses.
               </p>
-              <a href="/chat/" class="auth-submit-btn" style="text-decoration:none;">
+              <a href="../chat/" class="auth-submit-btn" style="text-decoration:none;">
                 <span>Open AI Assistant</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>
 
             <p class="auth-switch-footer">
-              New to AgroAssist? <a href="/signup/" class="auth-switch-link">Sign up</a>
+              New to AgroAssist? <a href="../signup/" class="auth-switch-link">Sign up</a>
             </p>
           </div>
         </div>
@@ -150,6 +150,6 @@
       </main>
     </div>
 
-    <script type="module" src="/js/ui.js"></script>
+    <script type="module" src="../js/ui.js"></script>
   </body>
 </html>
