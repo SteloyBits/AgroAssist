@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroAssist</title>
+  <meta name="description"
+    content="An immersive world of curious creatures, magical places, and stories waiting to be discovered." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+
+<body>
+  <!-- Hero Section -->
+  <div class="agro-page" id="home">
+    <div class="agro-reveal-layer" data-visible="false" aria-hidden="true"></div>
+    <div class="agro-reveal-glow" data-visible="false" aria-hidden="true"></div>
+
+    <header class="agro-header-wrap">
+      <nav class="agro-nav" aria-label="Primary navigation">
+        <ul class="agro-nav-links">
+          <li>
+            <button type="button" class="agro-nav-link" aria-current="page" data-hero-modal="home">
+              Home
+            </button>
+          </li>
+          <li>
+            <button type="button" class="agro-nav-link" data-hero-modal="product">
+              Product
+            </button>
+          </li>
+        </ul>
+
+        <div class="agro-nav-right">
+          <button type="button" class="agro-nav-link" data-hero-modal="about">
+            About us
+          </button>
+          <button type="button" class="agro-nav-cta" data-hero-modal="contact">
+            Contact us
+          </button>
+          <button type="button" id="hero-menu-open" class="agro-menu-toggle" aria-label="Open menu"
+            aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="agro-hero">
+      <section class="agro-copy" aria-labelledby="agro-title">
+        <h1 class="agro-headline" id="agro-title">
+          <span class="agro-headline-agro">Agro</span><span class="agro-headline-assist">Assist</span>
+        </h1>
+
+        <p class="agro-supporting">
+          Enter a world where <span class="agro-supporting-accent"></span>
+        </p>
+
+        <p class="agro-description">
+        </p>
+
+        <div class="agro-cta-row">
+          <button type="button" class="agro-btn-primary" data-hero-modal="crops">
+            <span>Help your Crops</span>
+            <span class="agro-btn-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="agro-btn-secondary" data-hero-modal="harvests">
+            <span>Buy Harvests</span>
+            <span class="agro-btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="agro-visual" id="india-map-mount"></div>
+    </main>
+
+    <!-- Hamburger Drawer -->
+    <div id="hero-drawer" class="agro-mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu"
+      hidden>
+      <div class="agro-mobile-panel">
+        <div class="agro-mobile-header">
+          <span data-agro-logo data-size="34"></span>
+          <button type="button" id="hero-menu-close" class="agro-menu-toggle" style="display:inline-flex;"
+            aria-label="Close menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <ul class="agro-mobile-links">
+          <li><button type="button" class="agro-mobile-link" data-hero-modal="home">Home</button></li>
+          <li><button type="button" class="agro-mobile-link" data-hero-modal="product">Product</button></li>
+          <li><button type="button" class="agro-mobile-link" data-hero-modal="about">About us</button></li>
+        </ul>
+
+        <div class="agro-drawer-divider" aria-hidden="true"></div>
+
+        <div class="agro-drawer-auth">
+          <span class="agro-drawer-auth-label">Account</span>
+          <a href="/chat/" class="agro-btn-primary agro-drawer-auth-btn">
+            <span>AI Assistant</span>
+            <span class="agro-btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/login/" class="agro-btn-secondary agro-drawer-auth-btn">
+            <span>Log in</span>
+            <span class="agro-btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/signup/" class="agro-btn-secondary agro-drawer-auth-btn">
+            <span>Sign up</span>
+            <span class="agro-btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <button type="button" class="agro-drawer-contact" data-hero-modal="contact">
+          Contact us
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Dialog -->
+    <div id="hero-modal-backdrop" class="agro-modal-backdrop" role="dialog" aria-modal="true"
+      aria-labelledby="agro-modal-title" hidden>
+      <div class="agro-modal">
+        <button type="button" id="hero-modal-close" class="agro-modal-close" aria-label="Close dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <div id="hero-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll-Driven Doorway Exhibition -->
+  <section class="story-track" id="story-threshold" aria-label="AgroAssist visual exhibition">
+    <div class="story-sticky">
+      <div class="story-frame">
+        <img src="/assets/images/threshold-door.jpg"
+          alt="A sunlit open doorway leading from a quiet room onto an orchard path framed by trees" class="story-image"
+          loading="eager" />
+        <div class="story-vignette" aria-hidden="true"></div>
+      </div>
+
+      <div class="story-fragments" aria-hidden="true">
+        <div data-base-transform="rotate(2deg)" class="story-frag story-frag-2 story-specimen">
+        </div>
+        <div data-base-transform="rotate(10deg)" class="story-frag story-frag-5 story-stamp">
+          <svg viewBox="0 0 110 110" width="96" height="96">
+            <defs>
+              <path id="storyStampPath" d="M 55,55 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
+            </defs>
+            <circle cx="55" cy="55" r="49" fill="none" stroke="rgba(143,209,166,0.34)" stroke-width="1" />
+            <text fill="rgba(244,241,232,0.72)" font-size="8.3" font-weight="600" letter-spacing="2.4">
+              <textPath href="#storyStampPath" startOffset="4%">
+                AGRO · ASSIST ·
+              </textPath>
+            </text>
+            <circle cx="55" cy="55" r="4" fill="#d9ae45" />
+          </svg>
+        </div>
+        <div data-base-transform="rotate(4deg)" class="story-frag story-frag-6 story-numeral">01</div>
+        <div data-base-transform="rotate(3deg)" class="story-frag story-frag-7 story-gold-note">
+        </div>
+        <div data-base-transform="rotate(4deg)" class="story-frag story-frag-8 story-glass-card">
+          <span class="story-card-line"></span>
+          <span class="story-card-body"></span>
+        </div>
+        <div data-base-transform="translateX(-50%)" class="story-frag story-frag-9 story-scroll-cue">
+          <span>SCROLL TO ENTER</span>
+          <span class="story-cue-arrow">↓</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discovery Archive Section -->
+  <section class="disc-section" id="discovery" aria-labelledby="disc-heading">
+    <div class="disc-ambient" aria-hidden="true"></div>
+
+    <div class="disc-float-layer" aria-hidden="true">
+      <span data-speed="-68" class="disc-float-word disc-fw-1">ARCHIVE</span>
+      <span data-speed="54" class="disc-float-word disc-fw-2">GUIDANCE</span>
+      <span data-speed="-42" class="disc-float-word disc-fw-3">SPECIMEN</span>
+    </div>
+
+    <div class="disc-inner">
+      <header class="disc-header">
+        <div class="disc-meta-row" aria-hidden="true">
+          <span class="disc-meta-chip">
+            <span class="disc-meta-dot"></span>
+          </span>
+          <span class="disc-meta-coords"></span>
+        </div>
+
+        <h2 class="disc-title" id="disc-heading">
+          <span class="disc-title-top">DISCOVER</span>
+          <span class="disc-title-brand">AgroAssist</span>
+        </h2>
+
+        <p class="disc-intro">
+          An AI-powered agricultural advisory archive built for Nigerian farmers,
+          agricultural students, farm managers, and extension workers. Explore
+          intelligent crop guidance, verified research retrieval, and seasonal
+          practices.
+        </p>
+      </header>
+
+      <div class="disc-grid-wrap">
+        <div class="disc-grid">
+          <article class="disc-card disc-card-1" data-parallax="-24" style="--card-tilt:-1.3deg;--reveal-delay:0ms;">
+            <button type="button" class="disc-card-hit" data-archive-id="leaf-diagnosis"
+              aria-label="Explore Leaf Diagnosis">
+              <div class="disc-card-media">
+                <img src="/assets/images/disc-leaf.jpg"
+                  alt="Macro study of dewy tomato leaves beginning to show golden-yellow chlorosis"
+                  class="disc-card-img" loading="lazy" />
+                <div class="disc-card-shade" aria-hidden="true"></div>
+                <span class="disc-card-index" aria-hidden="true">01</span>
+                <span class="disc-card-reveal-meta" aria-hidden="true">
+                  <span class="disc-card-arrow">↗</span>
+                </span>
+              </div>
+              <div class="disc-card-body">
+                <span class="disc-card-category"></span>
+                <h3 class="disc-card-name">Leaf Diagnosis</h3>
+                <p class="disc-card-desc"></p>
+              </div>
+            </button>
+          </article>
+
+          <article class="disc-card disc-card-2" data-parallax="18" style="--card-tilt:1.4deg;--reveal-delay:90ms;">
+            <button type="button" class="disc-card-hit" data-archive-id="advisory-engine"
+              aria-label="Explore Advisory AI">
+              <div class="disc-card-media">
+                <img src="/assets/images/disc-advisory.jpg"
+                  alt="Dark botanical conservatory table with pressed specimens and brass magnifying glass"
+                  class="disc-card-img" loading="lazy" />
+                <div class="disc-card-shade" aria-hidden="true"></div>
+                <span class="disc-card-index" aria-hidden="true">02</span>
+                <span class="disc-card-reveal-meta" aria-hidden="true">
+                  <span></span>
+                  <span class="disc-card-arrow">↗</span>
+                </span>
+              </div>
+              <div class="disc-card-body">
+                <span class="disc-card-category"></span>
+                <h3 class="disc-card-name">Advisory AI</h3>
+                <p class="disc-card-desc"></p>
+              </div>
+            </button>
+          </article>
+
+          <article class="disc-card disc-card-3" data-parallax="-14" style="--card-tilt:-2.1deg;--reveal-delay:160ms;">
+            <button type="button" class="disc-card-hit" data-archive-id="planting-almanac"
+              aria-label="Explore Planting Almanac">
+              <div class="disc-card-media">
+                <img src="/assets/images/disc-almanac.jpg"
+                  alt="Heirloom tomatoes, dark fertile soil, and fresh sprouts under a single warm beam of light"
+                  class="disc-card-img" loading="lazy" />
+                <div class="disc-card-shade" aria-hidden="true"></div>
+                <span class="disc-card-index" aria-hidden="true">03</span>
+                <span class="disc-card-reveal-meta" aria-hidden="true">
+                  <span></span>
+                  <span class="disc-card-arrow">↗</span>
+                </span>
+              </div>
+              <div class="disc-card-body">
+                <span class="disc-card-category"></span>
+                <h3 class="disc-card-name">Planting Almanac</h3>
+                <p class="disc-card-desc"></p>
+              </div>
+            </button>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="disc-cta-wrap">
+        <span class="disc-cta-eyebrow" aria-hidden="true">LET US ASSIST YOUR AGRO</span>
+        <a href="/login/" class="disc-signin-btn">
+          <span>GET STARTED</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="disc-modal-backdrop" class="disc-modal-backdrop" role="dialog" aria-modal="true"
+      aria-labelledby="disc-modal-title" hidden>
+      <div class="disc-modal">
+        <button type="button" id="disc-modal-close" class="disc-modal-close" aria-label="Close detail">×</button>
+        <div id="disc-modal-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Art-Book Footer -->
+  <footer class="foot-section" aria-label="AgroAssist Footer">
+    <div class="foot-inner">
+      <div class="foot-upper">
+        <nav class="foot-col" aria-label="Footer navigation">
+          <span class="foot-col-label">EXPLORE</span>
+          <ul class="foot-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="/chat/">AI Assistant</a></li>
+          </ul>
+        </nav>
+
+        <div class="foot-col">
+          <span class="foot-col-label">CONNECT</span>
+          <ul class="foot-links">
+            <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X / Twitter ↗</a></li>
+            <li><a href="https://github.com/SteloyBits/AgroAssist" target="_blank" rel="noopener noreferrer">GitHub
+                ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="foot-wordmark-wrap" aria-hidden="true">
+        <div class="foot-wordmark">AgroAssist</div>
+      </div>
+
+      <div class="foot-bottom">
+        <span>© 2026 AgroAssist. All rights reserved.</span>
+        <a href="#home" class="foot-back-top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/ui.js"></script>
+</body>
+
+</html>

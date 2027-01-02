@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Assistant — AgroAssist</title>
+    <meta
+      name="description"
+      content="Ask questions about crop health, planting schedules, soil care, and agricultural practices in AgroAssist."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body>
+    <div class="chat-shell" id="chat-shell">
+      <!-- Desktop Left Sidebar -->
+      <aside class="chat-sidebar" id="chat-sidebar" aria-label="Conversations sidebar">
+        <div class="chat-sidebar-inner">
+          <div class="chat-brand-row">
+            <a href="/" class="chat-brand-link" aria-label="AgroAssist Home">
+              <span class="chat-brand-icon" data-agro-logo data-size="24"></span>
+              <span class="chat-brand-text">
+                <span class="chat-brand-agro">Agro</span>Assist
+              </span>
+            </a>
+
+            <button type="button" class="chat-icon-btn chat-desktop-collapse" data-collapse-sidebar aria-label="Collapse sidebar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6" />
+                <path d="M9 4v16" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </button>
+
+            <button type="button" class="chat-icon-btn chat-mobile-close" data-close-drawer aria-label="Close sidebar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <button type="button" class="chat-new-btn" data-new-chat>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              <path d="M18.5 3.5a1.8 1.8 0 0 1 2.5 2.5L12 15l-3.5 1 1-3.5 9-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+            </svg>
+            <span>New Chat</span>
+          </button>
+
+          <div class="chat-history-scroll" data-chat-history aria-label="Chat history"></div>
+
+          <a href="/login/" class="chat-profile-card chat-profile-signin">
+            <span class="chat-avatar chat-avatar-guest" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="8.5" r="3.5" stroke="currentColor" stroke-width="1.8" />
+                <path d="M5 19.2c1.2-3 4-4.7 7-4.7s5.8 1.7 7 4.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div class="chat-profile-meta">
+              <span class="chat-profile-name">Sign in</span>
+              <span class="chat-profile-role">Sync your account &amp; history</span>
+            </div>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Mobile Slide-Over Sidebar -->
+      <div class="chat-drawer-backdrop" id="chat-drawer-backdrop" role="dialog" aria-modal="true" aria-label="Chat history drawer" hidden>
+        <aside class="chat-sidebar chat-sidebar-mobile" id="chat-drawer-sidebar"></aside>
+      </div>
+
+      <!-- Main Column -->
+      <div class="chat-main-col">
+        <header class="chat-topbar">
+          <div class="chat-topbar-left">
+            <button type="button" id="chat-expand-btn" class="chat-icon-btn chat-expand-btn" aria-label="Expand sidebar" hidden>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6" />
+                <path d="M9 4v16" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </button>
+            <button type="button" id="chat-mobile-menu-btn" class="chat-icon-btn chat-mobile-menu-btn" aria-label="Open chat history">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="chat-topbar-right">
+            <a href="/login/" class="chat-auth-chip">Log in</a>
+          </div>
+        </header>
+
+        <main class="chat-stage">
+          <div class="chat-thread" id="chat-thread" role="log" aria-live="polite"></div>
+
+          <div class="chat-bottom-area">
+            <div class="chat-suggestions" id="chat-suggestions" aria-label="Suggested questions"></div>
+
+            <form class="chat-composer-frame" id="chat-composer-form">
+              <div class="chat-composer">
+                <textarea
+                  id="chat-input"
+                  rows="1"
+                  class="chat-input"
+                  placeholder="Ask AgroAssist about your crops, soil, or planting season…"
+                ></textarea>
+
+                <button type="submit" id="chat-send-btn" class="chat-send-btn" aria-label="Send message" disabled>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/js/ui.js"></script>
+  </body>
+</html>

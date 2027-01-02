@@ -1,29 +1,23 @@
-# Dependencies
-/node_modules
-/.pnp
-.pnp.js
+# Backend & Retrieval (Python)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
 
-# Next.js build output
-/.next/
-/out/
+# Vector DB & large raw documents (keep out of git)
+chroma_data/
+backend/db/chroma_data/
+data/pdfs/
+*.pdf
 
-# Production
-/build
+# Secrets & environment
+.env
+.env.local
+.env.*.local
 
-# Misc
+# OS & logs
 .DS_Store
 Thumbs.db
+*.log
 *.pem
-
-# Debug logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Local env files
-.env*.local
-.env
-
-# TypeScript
-*.tsbuildinfo
-next-env.d.ts
